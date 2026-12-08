@@ -38,17 +38,11 @@
   }
   setTimeout(enter, still ? 0 : 850);
 
-  // Scroll reveals and trust counters
+  // Scroll reveals
   const reveal = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('show'); reveal.unobserve(e.target); }
   }), { threshold: .08 });
   $$('.reveal').forEach(el => reveal.observe(el));
-  new IntersectionObserver(([e], o) => {
-    if (!e.isIntersecting) return;
-    o.disconnect();
-    $$('.trust [data-count]').forEach(count);
-    if (!still) $$('.avatars li').forEach((el, i) => el.animate([{ scale: .4, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 500, delay: i * 70, easing: 'cubic-bezier(.2,1.5,.4,1)', fill: 'backwards' }));
-  }, { threshold: .35 }).observe($('.trust'));
 
   // Statement: words fill grey to white, 3-word soft edge
   const fill = $('.fill');
